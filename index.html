@@ -385,9 +385,9 @@ const STORY = [
     <div class="card"><span class="note">Indonesia, SSGI 2024</span><b><span data-count="19.8" data-dec="1">0</span>%</b></div>
     <div class="card"><span class="note">East Nusa Tenggara (NTT), SSGI 2024</span><b class="amb"><span data-count="37.0" data-dec="1">0</span>%</b></div>
   </div>
-  <p class="lede">In SKI 2023 (the Indonesian Health Survey) NTT was at 37.9%, the second highest of 38 provinces. Stunting means a height-for-age more than two standard deviations below the WHO Child Growth Standards.</p>
-  <p class="src">Thesis Section 1.1 and Table 4.5 (SKI 2023, SSGI 2024)</p>`,
-  say: 'Stunting is a world problem: about 150.2 million children under five were stunted in 2024. In Indonesia the 2024 nutrition survey found 19.8 percent. In East Nusa Tenggara, NTT, it is 37.0 percent: more than one in three children, and in SKI 2023 the second highest of 38 provinces. By the time a child looks short, the cheapest moment to prevent it has already passed.' },
+  <p class="lede">In SKI 2023 (the Indonesian Health Survey) NTT was at 37.9%, second only to Central Papua (39.4%), against 21.5% nationally. Stunting means a height-for-age more than two standard deviations below the WHO Child Growth Standards.</p>
+  <p class="src">Thesis Section 1.1 and Table 4.5 (UNICEF, WHO and World Bank, 2025; SKI 2023; SSGI 2024)</p>`,
+  say: 'Stunting is a world problem: about 150.2 million children under five were stunted in 2024. In Indonesia the 2024 nutrition survey found 19.8 percent. In East Nusa Tenggara, NTT, it is 37.0 percent: more than one in three children, and in SKI 2023 second only to Central Papua. By the time a child looks short, the cheapest moment to prevent it has already passed.' },
 
 { ch: 1, pos: 'left', cam: 'kids', world: 'kidsGap', sky: .08, sec: 60, ref: ['4'],
   src: 'Thesis Table 4.5 (SSGI 2022, SKI 2023, SSGI 2024; Dinkes NTT 2025)',
@@ -405,7 +405,7 @@ const STORY = [
   <p class="src">Thesis Table 4.5 (survey: SSGI 2022, SKI 2023, SSGI 2024; routine: Dinkes NTT, 2025)</p>`; },
   say: 'But the routine posyandu records tell a different story. In 2023 the survey found 37.9 percent, while the e-PPGBM records showed only 15.2 percent, about two and a half times less. In 2024 it was 37.0 against 17.1. On the map, the faded children are the ones the records do not see. So the first problem is not only stunting; it is that we cannot see it in time.' },
 
-{ ch: 1, pos: 'right', cam: 'chain', world: 'chain', sky: .12, sec: 55, ref: ['1'],
+{ ch: 1, pos: 'right', cam: 'chain', world: 'chain', sky: .12, sec: 55, ref: ['1', '4'],
   src: 'Thesis Section 1.1, Section 4.2 and Table 4.2',
   board: 'A 3D chain floats over Timor: family → posyandu → puskesmas → supplies, with four broken links glowing red.',
   html: () => `
@@ -452,7 +452,7 @@ const STORY = [
   <p class="src">Thesis Section 3.2</p>`,
   say: 'So I asked four questions. RQ1, screening: can we flag risk even for children who have not been measured recently? RQ2, architecture: can health data, analytics, dashboards and smart-locker logistics work as one workflow? RQ3, effectiveness: how usable, clear, accurate and feasible is it? And RQ4: what privacy, ethical and implementation limits must be solved before scaling?' },
 
-{ ch: 2, pos: 'left', cam: 'wide', world: 'dsr', sky: .24, sec: 40, ref: ['3'],
+{ ch: 2, pos: 'left', cam: 'wide', world: 'dsr', sky: .24, sec: 40, ref: ['2', '3'],
   src: 'Thesis Sections 2.5, 2.6 and 3.1 (Table 3.1) and Table 3.5',
   board: 'Design Science Research in six steps; five evaluations named.',
   html: () => {
@@ -547,7 +547,7 @@ const STORY = [
   <h2>Measured growth, plus a risk score that works <em>before</em> measuring.</h2>
   <div class="grid2">
     <div class="card" style="display:grid;gap:10px">
-      <div class="eq"><i>z</i> = ((<i>y</i>/<i>M</i>)<sup><i>L</i></sup> − 1) / (<i>L</i>·<i>S</i>)</div>
+      <div class="eq"><i>Z</i> = ((<i>X</i>/<i>M</i>)<sup><i>L</i></sup> − 1) / (<i>L</i> × <i>S</i>)</div><p class="note" style="margin:0">X: the child's measurement; L, M, S: WHO 2006 values for the child's age and sex. When L = 0, Z = ln(X/M) / S.</p>
       <div class="seg" id="dSex"><button data-v="female" class="on">Girl</button><button data-v="male">Boy</button></div>
       <label class="sl">Age <b id="vAge"></b><input type="range" id="iAge" min="6" max="59" value="26"></label>
       <label class="sl">Height <b id="vH"></b><input type="range" id="iH" min="60" max="115" step=".1" value="81.4"></label>
@@ -563,7 +563,7 @@ const STORY = [
     </div>
   </div>
   <div class="card" id="dOut" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:center"></div>
-  <p class="src">Same WHO 2006 tables and the same ifls5-lr-2 coefficients as the app (thesis Sections 2.2, 4.5, 5.1.7 and Table 4.9). Example values, not a real child.</p>`,
+  <p class="src">Same WHO 2006 tables and the same ifls5-lr-2 coefficients as the app (thesis Sections 2.2, 4.1, 4.5, 5.1.7 and Table 4.9). Example values, not a real child.</p>`,
   say: 'This slide runs the real engine live. On the left is the growth engine: the WHO LMS formula turns height and weight into z-scores. On the right is the risk model, ifls5-lr-2. It does not need the child’s height; it uses what a Kader can ask at enrolment: the parents’ heights, birth weight, household assets and so on. The two are combined by the triage rules: the model sets a level, and measurements can only raise it. Watch: if I raise the height, the level drops; if I mark two missed weight gains, it goes straight to high.' },
 
 { ch: 3, pos: 'right', cam: 'triage', world: 'triage', sky: .62, sec: 55, ref: ['4'],
@@ -574,12 +574,12 @@ const STORY = [
   <h2>Every level comes with an <em>action</em>.</h2>
   <div class="card"><table class="t">
     <tr><th>Level</th><th>Criteria (any one)</th><th>System action</th></tr>
-    <tr><td><span class="pill p-hi">High</span></td><td>HAZ &lt; −2; WHZ &lt; −2 or MUAC &lt; 12.5 cm; oedema; 2T; danger sign; model P ≥ 0.4218. Mother: KEK with anaemia, severe anaemia, high blood pressure</td><td>Doctor within 48 h; Kader visit within 7 days; food package after officer approval</td></tr>
-    <tr><td><span class="pill p-me">Medium</span></td><td>HAZ −2 to &lt; −1; 1T; model P ≥ 0.2837. Mother: KEK or anaemia</td><td>Kader visit within 7 days; nutrition guidance; package only with a growth problem</td></tr>
+    <tr><td><span class="pill p-hi">High</span></td><td>HAZ &lt; −2; WHZ &lt; −2 or MUAC &lt; 12.5 cm; oedema; 2T; danger sign; model P ≥ 0.4218. Mother: MUAC &lt; 23.5 cm together with Hb &lt; 11 g/dL; danger sign</td><td>Doctor within 48 h; Kader visit within 7 days; food package after officer approval</td></tr>
+    <tr><td><span class="pill p-me">Medium</span></td><td>HAZ −2 to &lt; −1; 1T; model P ≥ 0.2837. Mother: MUAC &lt; 23.5 cm or Hb &lt; 11 g/dL; fewer antenatal contacts than expected</td><td>Kader visit within 7 days; nutrition guidance; package only with a growth problem</td></tr>
     <tr><td><span class="pill p-lo">Low</span></td><td>None of the above</td><td>Routine monthly weighing and education</td></tr>
   </table></div>
   <p class="lede">Every child is scored by the model first; measured criteria are applied after it and can only <b>raise</b> the level.</p>
-  <p class="note">2T: no weight gain at two consecutive weighings. 1T: no weight gain on the last weighing.</p>
+  <p class="note">2T: no weight gain at two consecutive weighings. 1T: no weight gain on the last weighing. The −1 SD band, the two model cut-offs, food only for a growth problem and the 7-day window are design choices to be checked with health workers.</p>
   <p class="src">Thesis Table 4.9 and Section 5.2</p>`,
   say: 'These are the triage rules from Table 4.9. High means a doctor within 48 hours, a Kader visit within 7 days and a food package once an officer approves. Medium means a Kader visit and nutrition guidance. Low means routine monthly weighing. One safety principle: every child is scored by the model first, and the measured criteria are applied afterwards and can only raise the level, never lower it.' },
 
@@ -694,15 +694,15 @@ const STORY = [
 
 { ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .88, sec: 55, ref: ['5'], focus: true,
   src: 'Thesis Table 5.6 and Section 5.3.3',
-  board: 'Test 3. Four case cards; press "Show second run" to flip them from the first run to the corrected run.',
+  board: 'Test 3. Four case cards; press "Show second run" to flip them from the first run to the re-test of the revised design.',
   html: () => `
   <div class="kick">Test 3 · Workflow test cases</div>
-  <h2>The tests caught <em>three places</em> where code and rules disagreed.</h2>
-  <div class="seg" id="wRun"><button data-v="1" class="on">First run</button><button data-v="2">Second run, after fixing</button></div>
+  <h2>The first run passed two of four; the revised design passed <em>all four</em>.</h2>
+  <div class="seg" id="wRun"><button data-v="1" class="on">First run</button><button data-v="2">Second run, revised design</button></div>
   <div class="grid4" id="wOut"></div>
-  <p class="lede">No screen review had found these. The second run is a re-test of the corrected design.</p>
+  <p class="lede">Two of the gaps, no referral after 2T and no supplies for KEK with anaemia, had gone unnoticed by every screen review between the rule table and the code. The rules and expected paths were then revised, so the second run is a re-test of the revised design, not a fixed test.</p>
   <p class="src">Thesis Table 5.6 and Sections 5.3.1–5.3.3 (synthetic profiles)</p>`,
-  say: 'Test three: I ran four synthetic people through the real app. In the first run, only two of the four reached the right level and actions: a low-risk girl was rated medium because family details were missing, a stunted girl with two missed weight gains got no referral, and a pregnant woman with KEK and anaemia got no supplies. After fixing the code to match Table 4.9, all four passed. This is the value of testing: no screen review had found these gaps.' },
+  say: 'Test three: I ran four synthetic people through the real app. In the first run, only two of the four reached the right level and actions: a low-risk girl was rated medium because family details were missing, a stunted girl with two missed weight gains got no referral, and a pregnant woman with KEK and anaemia got no supplies. The last two were gaps between the rule table and the app that no screen review had noticed. I then revised the rules and the expected paths, and with the updated app all four passed. So the second run is a re-test of the revised design, not a fixed test, and I report it that way.' },
 
 { ch: 5, pos: 'wide', cam: 'posy', world: 'posy', sky: .9, sec: 60, ref: ['4', '5'], focus: true,
   src: 'Thesis Table 5.7 and Table 4.3',
