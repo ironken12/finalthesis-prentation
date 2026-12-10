@@ -93,7 +93,7 @@ body[data-pos=wide] #scrim{background:linear-gradient(90deg,rgba(5,23,42,0.940) 
 <style>
 /* === RUNNING HEAD (inside the stage) === */
 .head{position:absolute;left:112px;right:112px;top:52px;display:flex;align-items:baseline;gap:24px;font:500 17px/1 var(--text);color:var(--mut);pointer-events:none}
-.head .who{color:var(--paper)} .head,.ch span,#count{text-shadow:0 1px 3px rgba(2,12,28,.7),0 0 18px rgba(2,12,28,.45)} .note.gl{font-size:15px;line-height:1.45;max-width:760px}
+.head{isolation:isolate} .head::before{content:"";position:absolute;z-index:-1;left:-112px;right:-112px;top:-52px;height:150px;background:linear-gradient(rgba(2,12,28,.5),rgba(2,12,28,.22) 55%,transparent);pointer-events:none} .head .who{color:var(--paper)} .head,.ch span,#count{text-shadow:0 1px 3px rgba(2,12,28,.7),0 0 18px rgba(2,12,28,.45)} .note.gl{font-size:15px;line-height:1.45;max-width:760px}
 .head .chap{margin-left:auto;font:italic 400 24px/1.1 var(--display);color:var(--paper);overflow:hidden;height:30px}
 .head .chap span{display:inline-block}
 .head .fol{font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
