@@ -115,6 +115,14 @@ h1 em,h2 em{font-style:italic;font-weight:400}
 .lede{margin:0;font:400 27px/1.45 var(--text);color:#e4ecf3;max-width:40ch}
 .wide .lede{max-width:62ch;font-size:24px}
 .lede b{font-weight:600;color:var(--paper)}
+.why{margin:0;display:flex;gap:18px;align-items:baseline;font:400 22px/1.45 var(--text);color:var(--paper);border-left:3px solid var(--sea);padding:4px 0 4px 18px;max-width:72ch}
+.why b{flex:none;font:600 18px/1.45 var(--text);color:var(--sea)}
+.panel:has(.why){gap:22px}
+.wide .why{max-width:none}
+.t.sum td{font-size:21px;line-height:1.35}
+.t.sum th{font-size:16px}
+.t tr.hi td{color:var(--paper);background:rgba(63,224,191,.08)}
+.t tr.hi td:first-child b{color:var(--sea)}
 .note{font-size:18px;color:var(--mut);line-height:1.45}
 .src{margin:0;font:italic 400 18px/1.4 var(--display);color:var(--mut)}
 .src::before{content:"Source";display:inline-block;margin-right:12px;padding-right:12px;border-right:1px solid var(--rule);font-style:normal;font-family:var(--text);font-size:15px;font-weight:500;letter-spacing:0;line-height:1}
@@ -657,6 +665,7 @@ const STORY = [
   <div class="seg" id="eAge"><button data-v="1" class="on">Mid-month age</button><button data-v="0">Whole months as given</button></div>
   <div class="grid4" id="eOut"></div>
   <p class="lede">Differences are largest under 12 months (0.24 SD), where half a month of age matters most. The file only gives completed months, so the mid-month age is the fair test.</p>
+  <p class="why"><b>Why it matters</b>The app gives the same result as the z-scores already in the routine records, so a Kader can trust the stunting level it shows.</p>
   <p class="src">Thesis Section 4.5 and Appendix C, Table C.1 (Jeneponto records, 2021–2024)</p>`,
   say: 'Test one: is the growth engine right? I scored 39,853 real Jeneponto records and compared my height-for-age z-scores with the recorded ones. With the mid-month age the correlation is 0.988, the mean absolute difference is 0.10 SD and 94.0 percent fall in the same category. If I switch to whole months, agreement drops a little, which shows the remaining difference comes from the age rounding in the file, not from the engine.' },
 
@@ -676,6 +685,7 @@ const STORY = [
     <div class="card stat"><b class="amb">0.47 / 0.63</b><span>recall in the first year of life (forest / LR): infants must be measured regardless</span></div>
     <div class="card stat"><b>LR kept</b><span>the forest was not clearly better, so the simpler, explainable model stayed</span></div>
   </div>
+  <p class="why"><b>Why it matters</b>It showed the model can catch most at-risk children, and where it cannot: infants must still be measured.</p>
   <p class="src">Thesis Table 5.1 and Sections 5.1.5–5.1.6</p>`; },
   say: 'Before the final model, I tested two models on IFLS5. Recall for the high level, the share of stunted children caught, was 0.78 to 0.86, close to my 0.80 target, but for three of the four the lower end of the confidence interval fell below it. The predictions were well calibrated. Recall was weakest in the first year of life, so infants should always be measured. The forest was not clearly better, so I kept the logistic regression, which a Kader can understand.' },
 
@@ -689,6 +699,7 @@ const STORY = [
   <div class="card bars" id="mBars"></div>
   <div class="grid4" id="mCut"></div>
   <p class="note">The cut-offs are fixed on the training data to fill a set number of Kader visits, not to catch 80% of stunted children, so this recall is not comparable with Test 2a; the AUC is the fair comparison. Measured criteria (HAZ, WHZ, MUAC, 2T, danger signs) still apply after the model and can only raise the level.</p>
+  <p class="why"><b>Why it matters</b>A child can be flagged from questions alone, before anyone measures them, even in a province the model never saw.</p>
   <p class="src">Thesis Table 5.2 (AUC, 95% CI), Table 5.3 (paired differences), Table 5.4 (deployed cut-offs) and Section 5.1.7. ᵃ Optimistic: it may have seen some test children.</p>`,
   say: 'Test two: the risk model. AUC is the chance that a stunted child scores higher than a non-stunted one. ifls5-lr-2 reached 0.665 on a random split and 0.727 on NTB, a province it never saw. It beats the simple rule, mother under 150 centimetres or low birth weight, by 0.085 and 0.152, and beats my earlier thesis model in NTB by 0.052. Recall at the fixed cut-off, 43.9 and 54.4 percent, is lower than in Test 2a because these cut-offs fill a set number of Kader visits instead of aiming for 80 percent recall, and a child measured as stunted is raised to high anyway. It is modest, and I say that openly, but remember it works without the child’s height, before anyone measures them.' },
 
@@ -701,6 +712,7 @@ const STORY = [
   <div class="seg" id="wRun"><button data-v="1" class="on">First run</button><button data-v="2">Second run, revised design</button></div>
   <div class="grid4" id="wOut"></div>
   <p class="lede">Two of the gaps, no referral after 2T and no supplies for KEK with anaemia, had gone unnoticed by every screen review between the rule table and the code. The rules and expected paths were then revised, so the second run is a re-test of the revised design, not a fixed test.</p>
+  <p class="why"><b>Why it matters</b>The gaps were found on made-up profiles, before a real child could miss a referral or a mother miss her supplies.</p>
   <p class="src">Thesis Table 5.6 and Sections 5.3.1–5.3.3 (synthetic profiles)</p>`,
   say: 'Test three: I ran four synthetic people through the real app. In the first run, only two of the four reached the right level and actions: a low-risk girl was rated medium because family details were missing, a stunted girl with two missed weight gains got no referral, and a pregnant woman with KEK and anaemia got no supplies. The last two were gaps between the rule table and the app that no screen review had noticed. I then revised the rules and the expected paths, and with the updated app all four passed. So the second run is a re-test of the revised design, not a fixed test, and I report it that way.' },
 
@@ -712,6 +724,7 @@ const STORY = [
   <h2>What the rules ask of <em>five Kaders</em>, month by month.</h2>
   <div class="seg" id="sSc"><button data-v="A" class="on">Scenario A · 15.2% stunted (records)</button><button data-v="B">Scenario B · 37.0% stunted (survey)</button></div>
   <div class="grid2"><div class="card bars" id="sBars"></div><div class="grid2" id="sStat"></div></div>
+  <p class="why"><b>Why it matters</b>Health workers see the cost of the rules before using them: about 7 to 8 home visits per Kader a month, driven mainly by the medium-level follow-up.</p>
   <p class="src">Thesis Table 5.7: median per month over 12 months and 1,000 runs (5–95% range). Planning numbers, not predictions.</p>`,
   say: 'Test four: a 12-month simulation of one posyandu with 42 children, 11 pregnant women and 5 Kaders, repeated 1,000 times. With the routine-record prevalence, Scenario A, the rules lead to 33.8 home visits a month, about 6.8 per Kader. With the survey prevalence, Scenario B, it is 38.7, about 7.7 per Kader, and 57.9 supply packages a month. These are planning numbers, not predictions, but they tell health workers what the rules would cost them.' },
 
@@ -727,6 +740,7 @@ const STORY = [
     <div class="grid2" id="cStat"></div>
   </div>
   <p class="lede">When records are accurate, NutriSense adds almost nothing. When children are missed or mis-measured, it flags 2.2 to 8.3 more stunted children a month, using 44–62% of the packages a blanket supply would need.</p>
+  <p class="why"><b>Why it matters</b>This is the main benefit: where records miss children, as in NTT, more stunted children get help each month, with less food than supplying everyone.</p>
   <p class="src">Thesis Tables 5.9 and 5.10: median per month, 1,000 runs; synthetic children; the model is a stand-in score with AUC 0.70, within the range of ifls5-lr-2 (Section 5.3.4); one package = 14 days of PMT lokal, the Ministry of Health local supplementary feeding programme (Rp 260,400)</p>`,
   say: 'Test five compares the system with today’s practice on the same simulated children. If records are accurate, current practice already finds 98 to 99 percent of stunted children, and NutriSense adds almost nothing, which is honest. But if records under-measure children, like the NTT routine-survey gap, current practice finds only 56 percent; NutriSense finds all of them, 7.3 more stunted children every month, with far fewer packages than giving food to everyone.' },
 
@@ -762,8 +776,20 @@ const STORY = [
       <div class="card"><b>Clinical feedback</b> from a medical student led to more child danger signs and an optional head-circumference field (Appendix H). Not an expert panel.</div>
     </div>
   </div>
+  <p class="why"><b>Why it matters</b>The mothers who would use the app at home found it easy and useful, a first sign that it fits their daily routine.</p>
   <p class="src">Thesis Table 5.8, Section 5.3.6 and Appendix H</p>`,
   say: 'Test six: 12 mothers used the prototype and rated 22 items. The average was 4.59 out of 5, and overall satisfaction 4.83. The weakest item was reminders, at 4.17. I want to be clear about the limits: twelve mothers, recruited from my workplace and online, not a random sample. Informal clinical feedback also led me to add more danger signs and a head-circumference field.' },
+
+{ ch: 5, pos: 'wide', cam: 'test', world: 'answers', sky: .9, sec: 45, ref: ['5'], focus: true,
+  src: 'Thesis Chapter 5 and Section 7.1',
+  board: 'Summary of the testing: the doubt each test answers, what it showed, and why it matters. Test 5 is the main benefit.',
+  html: () => `
+  <div class="kick">What the testing adds</div>
+  <h2>Each test removes one <em>doubt</em> before NutriSense meets a real child.</h2>
+  <table class="t sum"><tr><th>The doubt</th><th>What the test showed</th><th>Why it matters</th></tr><tr><td><b>Test 1</b><br>Are the growth numbers right?</td><td>Matches 39,853 recorded z-scores (r = 0.988)</td><td>A Kader can trust the stunting level the app shows</td></tr><tr><td><b>Tests 2a and 2</b><br>Can risk be seen before measuring?</td><td>AUC 0.727 in NTB, a province it never saw; beats the simple rule</td><td>At-risk children can be flagged from questions alone</td></tr><tr><td><b>Test 3</b><br>Does the app follow the rules?</td><td>Found two gaps no screen review had caught; all four cases pass after revision</td><td>Mistakes were caught on test profiles, not on real children</td></tr><tr><td><b>Test 4</b><br>Can the Kaders cope?</td><td>About 7 to 8 home visits per Kader a month</td><td>Health offices see the workload before they commit</td></tr><tr class="hi"><td><b>Test 5</b><br>Is it better than today?</td><td>7.3 more stunted children found a month in the NTT setting, with 44–62% of the food</td><td>More children reached, with less food than supplying everyone</td></tr><tr><td><b>Test 6</b><br>Will mothers use it?</td><td>4.59 out of 5 from 12 mothers</td><td>A first sign it fits mothers’ daily life (small pilot)</td></tr></table>
+  <p class="lede">All of this is in simulation and with synthetic profiles. The next step is a test with real NTT children and Kaders.</p>
+  <p class="src">Thesis Sections 4.5 and 5.1–5.3, Tables 5.2, 5.6, 5.7, 5.9 and 5.10</p>`,
+  say: 'So what does the testing add? Each test removes one doubt a health office would have. The growth numbers match the records, so Kaders can trust them. Risk shows before measuring, even in a province the model never saw. Mistakes in the rules were caught on test profiles, not on real children. The workload is known: about seven to eight visits per Kader a month. And most importantly, where records miss children, as in NTT, NutriSense finds 7.3 more stunted children a month, with less food than supplying everyone. The next step is a test with real NTT children and Kaders.' },
 
 { ch: 6, pos: 'wide', cam: 'wide', world: 'cost', sky: .93, sec: 50, ref: ['6'],
   src: 'Thesis Section 6.2',
