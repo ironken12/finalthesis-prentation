@@ -136,6 +136,11 @@ h1 em,h2 em{font-style:italic;font-weight:400}
 .lede{margin:0;font:400 27px/1.45 var(--text);color:#e4ecf3;max-width:40ch}
 .wide .lede{max-width:62ch;font-size:24px}
 .lede b{font-weight:600;color:var(--paper)}
+.read{margin:0;display:flex;gap:18px;align-items:baseline;font:400 19px/1.5 var(--text);color:var(--paper);opacity:.92;border-left:3px solid var(--saf);padding:3px 0 3px 18px;max-width:none}
+.read b{flex:none;font:600 17px/1.5 var(--text);color:var(--saf)}
+.aucs{margin:0}
+.aucs .ttl{margin:0 0 2px;font:400 17px/1.4 var(--text);color:var(--paper);opacity:.92}.aucs .ttl b{font-weight:600;color:var(--saf);margin-right:10px}
+.aucs svg{display:block}
 .why{margin:0;display:flex;gap:18px;align-items:baseline;font:400 22px/1.45 var(--text);color:var(--paper);border-left:3px solid var(--sea);padding:4px 0 4px 18px;max-width:72ch}
 .why b{flex:none;font:600 18px/1.45 var(--text);color:var(--sea)}
 .panel:has(.why){gap:22px}
@@ -649,7 +654,7 @@ const STORY = [
   <p class="src">Thesis Sections 3.3 and 5.2, Appendix H</p>`,
   say: 'Governance wraps the system like this dome. Consent is explicit, only the necessary data are collected, and each user only has access to what their job needs. Puskesmas data exchange follows FHIR, through a demonstration portal, and before any real data the consent flow and access rules must be reviewed under the Personal Data Protection Law. On quality: the app is built with Expo and FastAPI, over 505 automated backend tests were run, and all three browser test suites, 48 steps, 83 features and 37 quality checks, passed.' },
 
-{ demo: 600, ch: 3, pos: 'left', cam: 'phones', world: 'demo', sky: .7, sec: 180, ref: ['5'],
+{ demo: 540, ch: 3, pos: 'left', cam: 'phones', world: 'demo', sky: .7, sec: 180, ref: ['5'],
   src: 'Thesis Section 5.2',
   board: 'The phones wait on the water. One button opens the guided tour full screen, inside the deck; Back returns to this scene.',
   html: () => `
@@ -679,7 +684,7 @@ const STORY = [
   <p class="src">Thesis Tables 3.3, 4.3 and 4.4 (Dinkes NTT, 2025)</p>`,
   say: 'Five data sources, each with one job. IFLS5 trains and tests the risk model: 4,794 children in 13 provinces, with NTB held out as an unseen province. 39,853 Jeneponto posyandu records check the growth engine. SKI 2023 and NTT routine data give the context. A synthetic posyandu, sized from NTT’s own averages, runs the workflow tests and the simulation. And 12 mothers took the pilot survey. To be clear: no real NTT child is in the data, because the SKI 2023 microdata were not released in time.' },
 
-{ ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .85, sec: 50, ref: ['4', 'C'], focus: true,
+{ ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .85, sec: 60, ref: ['4', 'C'], focus: true,
   src: 'Thesis Section 4.5 and Appendix C, Table C.1',
   board: 'Test 1. Toggle whole-month vs mid-month age; four big numbers animate: r 0.988, MAD 0.10 SD, 94.0% same category.',
   html: () => `
@@ -688,11 +693,12 @@ const STORY = [
   <div class="seg" id="eAge"><button data-v="1" class="on">Mid-month age</button><button data-v="0">Whole months as given</button></div>
   <div class="grid4" id="eOut"></div>
   <p class="lede">Differences are largest under 12 months (0.24 SD), where half a month of age matters most. The file only gives completed months, so the mid-month age is the fair test.</p>
+  <p class="read"><b>How to read</b><span>A correlation (r) runs from 0, no link, to 1, identical: 0.988 is almost identical. SD is the normal spread of children's heights; stunted means more than 2 SD below average, so a 0.10 SD gap is a twentieth of that line. 94.0% means 94 of every 100 children get the same label as the records.</span></p>
   <p class="why"><b>Why it matters</b>The app gives the same result as the z-scores already in the routine records, so a Kader can trust the stunting level it shows.</p>
   <p class="src">Thesis Section 4.5 and Appendix C, Table C.1 (Jeneponto records, 2021–2024)</p>`,
-  say: 'Test one: is the growth engine right? I scored 39,853 real Jeneponto records and compared my height-for-age z-scores with the recorded ones. With the mid-month age the correlation is 0.988, the mean absolute difference is 0.10 SD and 94.0 percent fall in the same category. If I switch to whole months, agreement drops a little, which shows the remaining difference comes from the age rounding in the file, not from the engine.' },
+  say: 'Test one: is the growth engine right? I scored 39,853 real Jeneponto records and compared my height-for-age z-scores with the recorded ones. With the mid-month age the correlation is 0.988, the mean absolute difference is 0.10 SD and 94.0 percent fall in the same category. In plain words: a correlation of 1 means identical, so 0.988 is almost identical, and 94 of every 100 children get the same label as the records. If I switch to whole months, agreement drops a little, which shows the remaining difference comes from the age rounding in the file, not from the engine.' },
 
-{ ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .86, sec: 55, ref: ['5', 'D'],
+{ ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .86, sec: 65, ref: ['5', 'D'],
   src: 'Thesis Table 5.1 and Sections 5.1.5–5.1.6',
   board: 'Recall bars with confidence whiskers against a dashed 0.80 target line: close, but the lower bounds fall short.',
   html: () => {
@@ -702,17 +708,18 @@ const STORY = [
   <div class="kick">Test 2a · first models on IFLS5</div>
   <h2>Recall came close to the target; most <em>lower bounds</em> fell short.</h2>
   <div class="card bars tgt">${M.map(([n, r, lo, hi, p, a]) => `<div class="bar"><span>${n}</span><span class="tr"><i class="fl" data-w="${sc(r)}" style="background:${C.mint}"></i><i class="ci" style="left:${sc(lo)}%;width:${sc(hi) - sc(lo)}%"></i><i class="gl" style="left:${sc(.8)}%"></i></span><b>${r.toFixed(2)} <span class="note">(${lo.toFixed(2)}–${hi.toFixed(2)}) · precision ${p.toFixed(2)} · AUC ${a.toFixed(2)}</span></b></div>`).join('')}
-    <p class="note" style="margin:0">Recall for the high level; axis 0.50 to 0.95; dashed line = 0.80 target; brackets = 95% CI. The baseline that predicts the class shares caught none (recall 0.00).</p></div>
+    <p class="note" style="margin:0">Recall for the high level; axis 0.50 to 0.95; dashed line = 0.80 target; brackets = 95% CI.</p></div>
   <div class="grid3">
-    <div class="card stat"><b>0.32 / 0.33</b><span>mean predicted probability of high (LR / forest) vs 0.34 observed: well calibrated</span></div>
+    <div class="card stat"><b>0.32 / 0.33</b><span>the models expected 32 to 33 in 100 children at high; 34 in 100 really were: well calibrated</span></div>
     <div class="card stat"><b class="amb">0.47 / 0.63</b><span>recall in the first year of life (forest / LR): infants must be measured regardless</span></div>
     <div class="card stat"><b>LR kept</b><span>the forest was not clearly better, so the simpler, explainable model stayed</span></div>
   </div>
+  <p class="read"><b>How to read</b><span>Recall 0.80 means 8 of every 10 stunted children are caught. The white bracket is the range the true value probably sits in (95% CI); where its left end falls below the dashed line, 80% is not guaranteed. For comparison, a baseline that only guesses from how common each level is caught none (0.00).</span></p>
   <p class="why"><b>Why it matters</b>It showed the model can catch most at-risk children, and where it cannot: infants must still be measured.</p>
   <p class="src">Thesis Table 5.1 and Sections 5.1.5–5.1.6</p>`; },
-  say: 'Before the final model, I tested two models on IFLS5. Recall for the high level, the share of stunted children caught, was 0.78 to 0.86, close to my 0.80 target, but for three of the four the lower end of the confidence interval fell below it. The predictions were well calibrated. Recall was weakest in the first year of life, so infants should always be measured. The forest was not clearly better, so I kept the logistic regression, which a Kader can understand.' },
+  say: 'Before the final model, I tested two models on IFLS5. Recall for the high level, the share of stunted children caught, was 0.78 to 0.86, so about 8 out of 10, close to my 0.80 target. But for three of the four, the lower end of the confidence interval, the range the true value probably sits in, fell below it. A baseline that only guesses caught none. The predictions were well calibrated. Recall was weakest in the first year of life, so infants should always be measured. The forest was not clearly better, so I kept the logistic regression, which a Kader can understand.' },
 
-{ ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .87, sec: 70, ref: ['5'], focus: true,
+{ ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .87, sec: 95, ref: ['5'], focus: true,
   src: 'Thesis Tables 5.2–5.4, Section 5.1.7',
   board: 'Test 2. AUC bars with 95% CI for four models; toggle random split / NTB held out. Cut-off results below.',
   html: () => `
@@ -720,11 +727,23 @@ const STORY = [
   <h2>A <em>modest</em> model that works before the child is measured.</h2>
   <div class="seg" id="mSet"><button data-v="r" class="on">Random split (n = 975)</button><button data-v="n">NTB held out (n = 456)</button></div>
   <div class="card bars" id="mBars"></div>
+  <div class="aucs"><p class="ttl"><b>How to read AUC</b>how often the model gives a stunted child a higher score than a healthy one</p>
+  <svg viewBox="0 0 800 92" width="100%" role="img" aria-label="AUC scale from 0.5, a coin flip, to 1.0, perfect">
+    <rect x="10" y="46" width="780" height="6" rx="3" fill="#f5f7f2" fill-opacity=".18"/>
+    <rect x="267.4" y="42" width="96.7" height="14" rx="7" fill="var(--sea)"/>
+    <line x1="10.0" y1="40" x2="10.0" y2="58" stroke="#f5f7f2" stroke-opacity=".8" stroke-width="2"/><line x1="131.7" y1="40" x2="131.7" y2="58" stroke="#f5f7f2" stroke-opacity=".8" stroke-width="2"/><line x1="423.4" y1="40" x2="423.4" y2="58" stroke="#f5f7f2" stroke-opacity=".8" stroke-width="2"/><line x1="540.4" y1="40" x2="540.4" y2="58" stroke="#f5f7f2" stroke-opacity=".8" stroke-width="2"/><line x1="790.0" y1="40" x2="790.0" y2="58" stroke="#f5f7f2" stroke-opacity=".8" stroke-width="2"/>
+    <text x="10" y="28" style="font:500 15px var(--text);fill:var(--paper);opacity:.88">0.5 coin flip</text>
+    <text x="315.8" y="28" text-anchor="middle" style="font:600 15px var(--text);fill:var(--sea)">ifls5-lr-2: 0.665 to 0.727</text>
+    <text x="540.4" y="28" text-anchor="middle" style="font:500 15px var(--text);fill:var(--paper);opacity:.88">0.84 Rwanda study*</text>
+    <text x="131.7" y="82" text-anchor="middle" style="font:500 15px var(--text);fill:var(--paper);opacity:.88">0.58 rule used today</text>
+    <text x="423.4" y="82" text-anchor="middle" style="font:500 15px var(--text);fill:var(--paper);opacity:.88">0.765 Papua New Guinea study*</text>
+    <text x="790" y="82" text-anchor="end" style="font:500 15px var(--text);fill:var(--paper);opacity:.88">1.0 perfect</text>
+  </svg></div>
   <div class="grid4" id="mCut"></div>
-  <p class="note">The cut-offs are fixed on the training data to fill a set number of Kader visits, not to catch 80% of stunted children, so this recall is not comparable with Test 2a; the AUC is the fair comparison. Measured criteria (HAZ, WHZ, MUAC, 2T, danger signs) still apply after the model and can only raise the level.</p>
+  <p class="note">The cut-offs fill a set number of Kader visits instead of aiming for 80% recall, so this recall is not comparable with Test 2a; the AUC is. Measured criteria (HAZ, WHZ, MUAC, 2T, danger signs) can still only raise the level.</p>
   <p class="why"><b>Why it matters</b>A child can be flagged from questions alone, before anyone measures them, even in a province the model never saw.</p>
-  <p class="src">Thesis Table 5.2 (AUC, 95% CI), Table 5.3 (paired differences), Table 5.4 (deployed cut-offs) and Section 5.1.7. ᵃ Optimistic: it may have seen some test children.</p>`,
-  say: 'Test two: the risk model. AUC is the chance that a stunted child scores higher than a non-stunted one. ifls5-lr-2 reached 0.665 on a random split and 0.727 on NTB, a province it never saw. It beats the simple rule, mother under 150 centimetres or low birth weight, by 0.085 and 0.152, and beats my earlier thesis model in NTB by 0.052. Recall at the fixed cut-off, 43.9 and 54.4 percent, is lower than in Test 2a because these cut-offs fill a set number of Kader visits instead of aiming for 80 percent recall, and a child measured as stunted is raised to high anyway. It is modest, and I say that openly, but remember it works without the child’s height, before anyone measures them.' },
+  <p class="src">Thesis Table 5.2 (AUC, 95% CI), Table 5.3 (paired differences), Table 5.4 (deployed cut-offs) and Section 5.1.7. ᵃ Optimistic: it may have seen some test children. * Other stunting models, other countries and data (Shen et al., 2023; Ndagijimana et al., 2025; Sections 2.2 and 2.7): a rough guide, not a direct match.</p>`,
+  say: 'Test two: the risk model. AUC is easiest to read like this: pick one stunted and one healthy child; AUC is how often the model gives the stunted child the higher score. 0.5 is a coin flip and 1.0 is perfect. The rule used today, mother under 150 centimetres or low birth weight, scores about 0.58. ifls5-lr-2 reached 0.665 on a random split and 0.727 on NTB, a province it never saw, so it beats today’s rule by 0.085 and 0.152. Published stunting models in Papua New Guinea and Rwanda reached 0.765 and 0.84 on other data, so mine sits between today’s rule and those studies. It also beats my earlier thesis model in NTB by 0.052. Recall at the fixed cut-off, 43.9 and 54.4 percent, is lower than in Test 2a because these cut-offs fill a set number of Kader visits instead of aiming for 80 percent recall, and a child measured as stunted is raised to high anyway. It is modest, and I say that openly, but remember it works without the child’s height, before anyone measures them.' },
 
 { ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .88, sec: 55, ref: ['5'], focus: true,
   src: 'Thesis Table 5.6 and Section 5.3.3',
@@ -739,7 +758,7 @@ const STORY = [
   <p class="src">Thesis Table 5.6 and Sections 5.3.1–5.3.3 (synthetic profiles)</p>`,
   say: 'Test three: I ran four synthetic people through the real app. In the first run, only two of the four reached the right level and actions: a low-risk girl was rated medium because family details were missing, a stunted girl with two missed weight gains got no referral, and a pregnant woman with KEK and anaemia got no supplies. The last two were gaps between the rule table and the app that no screen review had noticed. I then revised the rules and the expected paths, and with the updated app all four passed. So the second run is a re-test of the revised design, not a fixed test, and I report it that way.' },
 
-{ ch: 5, pos: 'wide', cam: 'posy', world: 'posy', sky: .9, sec: 60, ref: ['4', '5'], focus: true,
+{ ch: 5, pos: 'wide', cam: 'posy', world: 'posy', sky: .9, sec: 65, ref: ['4', '5'], focus: true,
   src: 'Thesis Table 5.7 and Table 4.3',
   board: 'Test 4. 42 children gather round the Oesapa posyandu, coloured by level; toggle Scenario A (15.2%) / B (37.0%).',
   html: () => `
@@ -747,9 +766,10 @@ const STORY = [
   <h2>What the rules ask of <em>five Kaders</em>, month by month.</h2>
   <div class="seg" id="sSc"><button data-v="A" class="on">Scenario A · 15.2% stunted (records)</button><button data-v="B">Scenario B · 37.0% stunted (survey)</button></div>
   <div class="grid2"><div class="card bars" id="sBars"></div><div class="grid2" id="sStat"></div></div>
+  <p class="read"><b>How to read</b><span>About 7 to 8 visits per Kader a month is roughly two home visits a week (6.8 in Scenario A, 7.7 in B). The brackets show the usual range over the 1,000 simulated years (5–95%).</span></p>
   <p class="why"><b>Why it matters</b>Health workers see the cost of the rules before using them: about 7 to 8 home visits per Kader a month, driven mainly by the medium-level follow-up.</p>
   <p class="src">Thesis Table 5.7: median per month over 12 months and 1,000 runs (5–95% range). Planning numbers, not predictions.</p>`,
-  say: 'Test four: a 12-month simulation of one posyandu with 42 children, 11 pregnant women and 5 Kaders, repeated 1,000 times. With the routine-record prevalence, Scenario A, the rules lead to 33.8 home visits a month, about 6.8 per Kader. With the survey prevalence, Scenario B, it is 38.7, about 7.7 per Kader, and 57.9 supply packages a month. These are planning numbers, not predictions, but they tell health workers what the rules would cost them.' },
+  say: 'Test four: a 12-month simulation of one posyandu with 42 children, 11 pregnant women and 5 Kaders, repeated 1,000 times. With the routine-record prevalence, Scenario A, the rules lead to 33.8 home visits a month, about 6.8 per Kader. With the survey prevalence, Scenario B, it is 38.7, about 7.7 per Kader, and 57.9 supply packages a month. That is about two home visits a week for each Kader. These are planning numbers, not predictions, but they tell health workers what the rules would cost them.' },
 
 { ch: 5, pos: 'wide', cam: 'posy', world: 'compare', sky: .9, sec: 75, ref: ['5'], focus: true,
   src: 'Thesis Tables 5.9 and 5.10',
@@ -763,9 +783,10 @@ const STORY = [
     <div class="grid2" id="cStat"></div>
   </div>
   <p class="lede">When records are accurate, NutriSense adds almost nothing. When children are missed or mis-measured, it flags 2.2 to 8.3 more stunted children a month, using 44–62% of the packages a blanket supply would need.</p>
+  <p class="read"><b>How to read</b><span>In the NTT setting, current practice flags 56 of every 100 stunted children and NutriSense flags all of them. 44–62% of the packages means roughly half the food of giving every child a package.</span></p>
   <p class="why"><b>Why it matters</b>This is the main benefit: where records miss children, as in NTT, more stunted children get help each month, with less food than supplying everyone.</p>
   <p class="src">Thesis Tables 5.9 and 5.10: median per month, 1,000 runs; synthetic children; the model is a stand-in score with AUC 0.70, within the range of ifls5-lr-2 (Section 5.3.4); one package = 14 days of PMT lokal, the Ministry of Health local supplementary feeding programme (Rp 260,400)</p>`,
-  say: 'Test five compares the system with today’s practice on the same simulated children. If records are accurate, current practice already finds 98 to 99 percent of stunted children, and NutriSense adds almost nothing, which is honest. But if records under-measure children, like the NTT routine-survey gap, current practice finds only 56 percent; NutriSense finds all of them, 7.3 more stunted children every month, with far fewer packages than giving food to everyone.' },
+  say: 'Test five compares the system with today’s practice on the same simulated children. If records are accurate, current practice already finds 98 to 99 percent of stunted children, and NutriSense adds almost nothing, which is honest. But if records under-measure children, like the NTT routine-survey gap, current practice finds only 56 percent; NutriSense finds all of them, 7.3 more stunted children every month, with roughly half the packages of giving food to everyone.' },
 
 { skip: true, ch: 5, pos: 'left', cam: 'phones', world: 'phonesB', sky: .9, sec: 50, ref: ['5', 'H'],
   src: 'Thesis Table 5.5, Section 5.2.9 and Appendix H',
@@ -783,7 +804,7 @@ const STORY = [
   <p class="src">Thesis Table 5.5, Section 5.2.9 and Appendix H</p>`,
   say: 'A review of all 23 of the mother’s screens led to eight design changes: Indonesian number format, plain words instead of milligrams, a cheap-food list ranked by nutrients per rupiah, the most nourishing recipes first, and six NTT dishes. In December I added six more child danger signs after clinical feedback, a head circumference field and a study mode for timing. None of this changed the model or the rules: the four workflow cases gave the same results and every test passed. The review itself was AI-assisted and checked by me, not an expert panel.' },
 
-{ ch: 5, pos: 'wide', cam: 'phones2', world: 'phones', sky: .92, sec: 50, ref: ['5'], focus: true,
+{ ch: 5, pos: 'wide', cam: 'phones2', world: 'phones', sky: .92, sec: 55, ref: ['5'], focus: true,
   src: 'Thesis Table 5.8, Section 5.3.6 and Appendix H',
   board: 'Test 6. Big 4.59 / 5; domain bars; overall satisfaction 4.83; caveats; clinical feedback changes.',
   html: () => `
@@ -799,9 +820,10 @@ const STORY = [
       <div class="card"><b>Clinical feedback</b> from a medical student led to more child danger signs and an optional head-circumference field (Appendix H). Not an expert panel.</div>
     </div>
   </div>
+  <p class="read"><b>How to read</b><span>Each item is scored from 1 to 5, where 5 is the most positive answer, so 4.59 is close to the top of the scale.</span></p>
   <p class="why"><b>Why it matters</b>The mothers who would use the app at home found it easy and useful, a first sign that it fits their daily routine.</p>
   <p class="src">Thesis Table 5.8, Section 5.3.6 and Appendix H</p>`,
-  say: 'Test six: 12 mothers used the prototype and rated 22 items. The average was 4.59 out of 5, and overall satisfaction 4.83. The weakest item was reminders, at 4.17. I want to be clear about the limits: twelve mothers, recruited from my workplace and online, not a random sample. Informal clinical feedback also led me to add more danger signs and a head-circumference field.' },
+  say: 'Test six: 12 mothers used the prototype and rated 22 items. The average was 4.59 out of 5, where 5 is the most positive answer, and overall satisfaction 4.83. The weakest item was reminders, at 4.17. I want to be clear about the limits: twelve mothers, recruited from my workplace and online, not a random sample. Informal clinical feedback also led me to add more danger signs and a head-circumference field.' },
 
 { ch: 5, pos: 'wide', cam: 'test', world: 'answers', sky: .9, sec: 45, ref: ['5'], focus: true,
   src: 'Thesis Chapter 5 and Section 7.1',
@@ -1016,6 +1038,7 @@ const STORY = [
   <h2 class="qq">“An AUC of 0.665 is low. Why is this model useful?”</h2>
   <p class="lede qa">It is modest, and the thesis says so. Its value is when it works: before the child is measured, from what a Kader can ask at registration. It decides who to visit first; the measurement decides the level.</p>
   <div class="grid3 qev"><div class="card stat"><b>0.727</b><span>AUC on NTB, a province the model never saw (n = 456)</span></div><div class="card stat"><b>+0.085</b><span>AUC gain over the simple rule; +0.152 on NTB</span></div><div class="card stat"><b>Only up</b><span>HAZ, WHZ, MUAC, 2T and danger signs can only raise the level</span></div></div>
+  <p class="read"><b>On a scale</b><span>0.5 is a coin flip and 1.0 is perfect. Today’s rule scores about 0.58; published stunting models reached 0.765 (Papua New Guinea) and 0.84 (Rwanda) on other data.</span></p>
   <p class="why"><b>Limit</b><span>It does not diagnose. A measurement always overrides it upward.</span></p>
   <p class="src">See slides 21 and 10 · Thesis Tables 5.2 and 5.3 · <a class="qback" href="#41">All questions (Q)</a></p>`,
   say: "Backup answer to: An AUC of 0.665 is low. Why is this model useful? It is modest, and the thesis says so. Its value is when it works: before the child is measured, from what a Kader can ask at registration. It decides who to visit first; the measurement decides the level." },

@@ -19,7 +19,7 @@ const SCREENS = [
   { name: 'tablet 1000x461', width: 1000, height: 461 },
 ];
 const SKIPPED = [2, 11, 12, 25, 31];
-const TOTAL_TIME = '29:24';
+const TOTAL_TIME = '29:18';
 const MIN_TEXT_PX_ON_PROJECTOR = 11;
 
 const failures = [];
@@ -79,13 +79,14 @@ function measureSlide(minFont) {
 // Opens a slide and waits until it has finished fitting itself to the screen.
 async function goTo(page, n) {
   await page.evaluate(n => { location.hash = '#' + n; }, n);
-  await page.waitForTimeout(1800); // the deck refits each slide 0.7 s and 1.6 s after it opens
+  await page.waitForTimeout(2600); // the deck refits each slide 0.7 s and 1.6 s after it opens; cards settle after that
   let last = '';
   for (let k = 0; k < 12; k++) {
     const now = await page.evaluate(() => {
       const ps = [...document.querySelectorAll('.panel')];
       const pn = ps[ps.length - 1];
-      return ps.length + '|' + pn.style.zoom + '|' + pn.scrollHeight + '|' + JSON.stringify(pn.getBoundingClientRect());
+      const kids = [...pn.querySelectorAll('*')].filter(e => !e.childElementCount).map(e => Math.round(e.getBoundingClientRect().bottom));
+      return ps.length + '|' + pn.style.zoom + '|' + pn.scrollHeight + '|' + JSON.stringify(pn.getBoundingClientRect()) + '|' + Math.max(0, ...kids);
     });
     if (now === last && now.startsWith('1|')) return;
     last = now;
