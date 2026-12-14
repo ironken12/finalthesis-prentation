@@ -18,7 +18,7 @@ const SCREENS = [
   { name: 'laptop 1366x768', width: 1366, height: 768 },
   { name: 'tablet 1000x461', width: 1000, height: 461 },
 ];
-const SKIPPED = [2, 11, 12, 25, 31];
+const SKIPPED = [2, 11, 12, 25];
 const TOTAL_TIME = '29:18';
 const MIN_TEXT_PX_ON_PROJECTOR = 11;
 
@@ -131,12 +131,12 @@ async function goTo(page, n) {
   const page = await ctx.newPage();
   await page.goto('file://' + FILE + '#1');
   await page.waitForTimeout(2500);
-  // The counter reads "07 / 33" on talk slides and "Q&A · 41" on the extras.
+  // The counter reads "07 / 32" on talk slides and "Q&A · 40" on the extras.
   const folio = () => page.evaluate(() => (document.querySelector('.head .fol') || {}).textContent || '');
   const slideNo = async () => parseInt(((await folio()).match(/\d+/) || ['0'])[0], 10);
   const press = async key => { await page.keyboard.press(key); await page.waitForTimeout(500); };
 
-  check((await folio()).trim() === '01 / 33', `Slide counter should read "01 / 33" on slide 1, got "${await folio()}"`);
+  check((await folio()).trim() === '01 / 32', `Slide counter should read "01 / 32" on slide 1, got "${await folio()}"`);
   check((await page.evaluate(() => document.body.innerText)).includes('/ ' + TOTAL_TIME),
     `Timer does not show the planned total of ${TOTAL_TIME}`);
 
@@ -145,14 +145,14 @@ async function goTo(page, n) {
     const f = await slideNo();
     if (seen.includes(f)) break;
     seen.push(f);
-    if (f >= 33) break;
+    if (f >= 32) break;
     await press('ArrowRight');
   }
   for (const n of SKIPPED) check(!seen.includes(n), `The arrow keys stop on slide ${n}, which should be skipped`);
-  check(seen[seen.length - 1] === 33, `The arrow keys do not reach Thank you (slide 33); last reached ${seen[seen.length - 1]}`);
+  check(seen[seen.length - 1] === 32, `The arrow keys do not reach Thank you (slide 32); last reached ${seen[seen.length - 1]}`);
 
   await press('q');
-  check(await slideNo() === 41, 'Pressing Q does not open the question index (slide 41)');
+  check(await slideNo() === 40, 'Pressing Q does not open the question index (slide 40)');
 
   await goTo(page, 13);
   const result = () => page.evaluate(() => {
