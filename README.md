@@ -14,6 +14,7 @@ Interactive 3D defence presentation for the thesis *NutriSense & N.E.X.U.S.: An 
 |---|---|
 | → / ← or Space | Next / previous scene |
 | F | Full screen |
+| L | Light mode: lower resolution and about 30 frames a second, for slower laptops. Remembered on this computer; or open the deck with `?lite` |
 | D | Open the live demo (guided tour) |
 | N | Speaker notes |
 | S | Storyboard |
