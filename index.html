@@ -151,6 +151,7 @@ h1 em,h2 em{font-style:italic;font-weight:400}
 .t tr.hi td:first-child b{color:var(--sea)}
 .note{font-size:18px;color:var(--mut);line-height:1.45}
 .src{margin:0;font:italic 400 18px/1.4 var(--display);color:var(--mut)}
+.src a:not(.qback){color:var(--sea);font-style:normal;text-decoration:none;border-bottom:1px solid rgba(63,224,191,.45)}
 .src::before{content:"Source";display:inline-block;margin-right:12px;padding-right:12px;border-right:1px solid var(--rule);font-style:normal;font-family:var(--text);font-size:15px;font-weight:500;letter-spacing:0;line-height:1}
 .amb{color:var(--saf)}.red{color:var(--cor)}.mint{color:var(--sea)}.vio{color:var(--sand)}.sky{color:var(--sla)}
 
@@ -692,7 +693,7 @@ const STORY = [
   <div class="seg" id="eAge"><button data-v="1" class="on">Mid-month age</button><button data-v="0">Whole months as given</button></div>
   <div class="grid3" id="eOut"></div>
   <p class="why"><b>What it means</b>0.988 is almost a perfect match, and 94 of every 100 children get the same label as the records: a Kader can trust the stunting level the app shows.</p>
-  <p class="src">Thesis Appendix C, Table C.1 (Jeneponto records, 2021–2024)</p>`,
+  <p class="src">Thesis Appendix C, Table C.1 (Jeneponto records, 2021–2024) · <a href="growth-engine-check.mp4" target="_blank" rel="noopener">Watch the script run</a></p>`,
   say: 'Test one: is the growth engine right? I scored 39,853 real Jeneponto records and compared my height-for-age z-scores with the recorded ones. With the mid-month age the correlation is 0.988, the mean absolute difference is 0.10 SD and 94.0 percent fall in the same category. In plain words: a correlation of 1 means identical, so 0.988 is almost identical, and 94 of every 100 children get the same label as the records. If I switch to whole months, agreement drops a little, which shows the remaining difference comes from the age rounding in the file, not from the engine.' },
 
 { ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .86, sec: 65, ref: ['5', 'D'],
