@@ -19,7 +19,7 @@ const SCREENS = [
   { name: 'tablet 1000x461', width: 1000, height: 461 },
 ];
 const SKIPPED = [2, 11, 12, 25];
-const TOTAL_TIME = '29:18';
+const TOTAL_TIME = '29:19';
 const MIN_TEXT_PX_ON_PROJECTOR = 11;
 
 const failures = [];

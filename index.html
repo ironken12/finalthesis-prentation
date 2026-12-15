@@ -26,6 +26,8 @@
 .gz em{position:absolute;top:13px;transform:translateX(-50%);font:400 13px/1 var(--text);font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
 .gz em:first-of-type{transform:none}.gz em[style="left:100%"]{transform:translateX(-100%)}
 #deckStage .panel{bottom:var(--pb,132px)}
+.panel.wide:has(> [data-tight]){gap:12px;top:120px}
+.panel.wide:has(> [data-tight]) h2{font-size:62px}
 </style>
 <style>
 /* =====================================================================
@@ -719,7 +721,7 @@ const STORY = [
   src: 'Thesis Tables 5.2–5.4, Section 5.1.7',
   board: 'Test 2. AUC bars with 95% CI for four models; toggle random split / NTB held out. Cut-off results below.',
   html: () => `
-  <div class="kick">Test 2 · Risk model</div>
+  <div class="kick" data-tight>Test 2 · Risk model</div>
   <h2>A <em>modest</em> model that works before the child is measured.</h2>
   <div class="seg" id="mSet"><button data-v="r" class="on">Random split (n = 975)</button><button data-v="n">NTB held out (n = 456)</button></div>
   <div class="card bars" id="mBars"></div>
@@ -750,7 +752,7 @@ const STORY = [
   <div class="grid4" id="wOut"></div>
   <p class="why"><b>What it means</b>Testing caught two gaps that every screen review missed, no referral after 2T and no supplies for a mother with KEK and anaemia, on made-up profiles before any real child. The revised design passed all four.</p>
   <p class="src">Thesis Table 5.6 and Sections 5.3.1–5.3.3 (synthetic profiles) · <a href="workflow-cases-check.mp4" target="_blank" rel="noopener">Watch the script run</a></p>`,
-  say: 'Test three: I ran four synthetic people through the real app. In the first run, only two of the four reached the right level and actions: a low-risk girl was rated medium because family details were missing, a stunted girl with two missed weight gains got no referral, and a pregnant woman with KEK and anaemia got no supplies. The last two were gaps between the rule table and the app that no screen review had noticed. I then revised the rules and the expected paths, and with the updated app all four passed. So the second run is a re-test of the revised design, not a fixed test, and I report it that way.' },
+  say: 'Test three: I ran four synthetic people through the real app. In the first run, only two of the four reached the right level. A low-risk girl was rated medium because family details were missing, and a stunted girl with two missed weight gains got no referral. The pregnant woman with KEK and anaemia did reach high, but got no supplies. The last two were gaps between the rule table and the app that no screen review had noticed. I then revised the rules and the expected paths, and with the updated app all four passed. So the second run is a re-test of the revised design, not a fixed test, and I report it that way.' },
 
 { ch: 5, pos: 'wide', cam: 'posy', world: 'posy', sky: .9, sec: 65, ref: ['4', '5'], focus: true,
   src: 'Thesis Table 5.7 and Table 4.3',
@@ -776,7 +778,7 @@ const STORY = [
     <div class="grid2" id="cStat"></div>
   </div>
   <p class="why"><b>What it means</b>In the NTT setting, today's practice finds 56 of every 100 stunted children; NutriSense finds all of them, with about half the food of feeding everyone. When records are accurate, it adds almost nothing.</p>
-  <p class="src">Thesis Tables 5.9 and 5.10: 1,000 simulated runs; stand-in model with AUC 0.70 (Section 5.3.4); a package = 14 days of PMT lokal (supplementary food)</p>`,
+  <p class="src">Thesis Tables 5.9 and 5.10: 1,000 simulated runs; stand-in model with AUC 0.70 (Section 5.3.4); a package = 14 days of PMT lokal (supplementary food) · <a href="test5-explained.mp4" target="_blank" rel="noopener">Watch the explainer</a></p>`,
   say: 'Test five compares the system with today’s practice on the same simulated children. If records are accurate, current practice already finds 98 to 99 percent of stunted children, and NutriSense adds almost nothing, which is honest. But if records under-measure children, like the NTT routine-survey gap, current practice finds only 56 percent; NutriSense finds all of them, 7.3 more stunted children every month, with roughly half the packages of giving food to everyone.' },
 
 { skip: true, ch: 5, pos: 'left', cam: 'phones', world: 'phonesB', sky: .9, sec: 50, ref: ['5', 'H'],
