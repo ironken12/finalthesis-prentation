@@ -737,7 +737,7 @@ const STORY = [
   </svg></div>
   <div class="grid2" id="mCut"></div>
   <p class="why"><b>What it means</b>Clearly better than a coin flip and today's rule, without measuring the child, even in a province it never saw: good for deciding whom to visit first, not for diagnosis.</p>
-  <p class="src">Thesis Tables 5.2–5.4. * Other countries and data (Shen et al., 2023; Ndagijimana et al., 2025): a rough guide only.</p>`,
+  <p class="src">Thesis Tables 5.2–5.4. * Other countries and data (Shen et al., 2023; Ndagijimana et al., 2025): a rough guide only. · <a href="risk-model-check.mp4" target="_blank" rel="noopener">Watch the scripts run</a></p>`,
   say: 'Test two: the risk model. AUC is easiest to read like this: pick one stunted and one healthy child; AUC is how often the model gives the stunted child the higher score. 0.5 is a coin flip and 1.0 is perfect. The rule used today, mother under 150 centimetres or low birth weight, scores about 0.58. ifls5-lr-2 reached 0.665 on a random split and 0.727 on NTB, a province it never saw, so it beats today’s rule by 0.085 and 0.152. Published stunting models in Papua New Guinea and Rwanda reached 0.765 and 0.84 on other data, so mine sits between today’s rule and those studies. It also beats my earlier thesis model in NTB by 0.052. Recall at the fixed cut-off, 43.9 and 54.4 percent, is lower than in Test 2a because these cut-offs fill a set number of Kader visits instead of aiming for 80 percent recall, and a child measured as stunted is raised to high anyway. It is modest, and I say that openly, but remember it works without the child’s height, before anyone measures them.' },
 
 { ch: 5, pos: 'wide', cam: 'test', world: 'test', sky: .88, sec: 55, ref: ['5'], focus: true,
@@ -749,7 +749,7 @@ const STORY = [
   <div class="seg" id="wRun"><button data-v="1" class="on">First run</button><button data-v="2">Second run, revised design</button></div>
   <div class="grid4" id="wOut"></div>
   <p class="why"><b>What it means</b>Testing caught two gaps that every screen review missed, no referral after 2T and no supplies for a mother with KEK and anaemia, on made-up profiles before any real child. The revised design passed all four.</p>
-  <p class="src">Thesis Table 5.6 and Sections 5.3.1–5.3.3 (synthetic profiles)</p>`,
+  <p class="src">Thesis Table 5.6 and Sections 5.3.1–5.3.3 (synthetic profiles) · <a href="workflow-cases-check.mp4" target="_blank" rel="noopener">Watch the script run</a></p>`,
   say: 'Test three: I ran four synthetic people through the real app. In the first run, only two of the four reached the right level and actions: a low-risk girl was rated medium because family details were missing, a stunted girl with two missed weight gains got no referral, and a pregnant woman with KEK and anaemia got no supplies. The last two were gaps between the rule table and the app that no screen review had noticed. I then revised the rules and the expected paths, and with the updated app all four passed. So the second run is a re-test of the revised design, not a fixed test, and I report it that way.' },
 
 { ch: 5, pos: 'wide', cam: 'posy', world: 'posy', sky: .9, sec: 65, ref: ['4', '5'], focus: true,
